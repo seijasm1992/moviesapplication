@@ -13,16 +13,20 @@ function App() {
   return (
 
     <BrowserRouter>
-      <div className='min-h-screen bg-[#10141F] font-outfit'>
+      <div className='min-h-screen bg-[#10141F] font-outfit md:p-6'>
         <DataContextProvider>
-          <Header />
-          <Form />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/movies" element={<Movies />} />
-            <Route path="/tv-series" element={<Series />} />
-            <Route path="/bookmark" element={<BookedMark />} />
-          </Routes>
+          <div className='xl:flex xl:gap-6'>
+            <Header />
+            <div className='xl:flex-1'>
+              <Form />
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/movies" element={<Movies />} />
+                <Route path="/tv-series" element={<Series />} />
+                <Route path="/bookmark" element={<BookedMark />} />
+              </Routes>
+            </div>
+          </div>
         </DataContextProvider>
       </div>
     </BrowserRouter>

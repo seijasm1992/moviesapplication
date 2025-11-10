@@ -1,18 +1,30 @@
 import React from 'react'
 import Cards from '../Component/Cards'
+import Loading from '../Component/Loading'
+import Error from '../Component/Error'
 import { useData } from '../Context/DataContext'
-const Movies = () => {
-    const { arrayOfMovies } = useData()
-    console.log('arrayOfMovies:', arrayOfMovies);
-    
 
-    if (!arrayOfMovies) {
-        return null
+const Movies = () => {
+    const { arrayOfMovies, loading, error, searchQuery, filteredData } = useData()
+
+    if (loading) {
+        return <Loading />
     }
+
+    if (error) {
+        return <Error message={error} />
+    }
+
+    const dataToShow = searchQuery 
+        ? filteredData.filter(item => item.category === 'Movie')
+        : arrayOfMovies
+
     return (
         <div className='p-4 md:px-8'>
-            <h2 className='text-2xl font-light text-white mb-4'>Movies</h2>
-            <Cards data={arrayOfMovies} />
+            <h2 className='text-2xl font-light text-white mb-4'>
+                {searchQuery ? `Search Results for "${searchQuery}"` : 'Movies'}
+            </h2>
+            <Cards data={dataToShow} />
         </div>
     )
 }

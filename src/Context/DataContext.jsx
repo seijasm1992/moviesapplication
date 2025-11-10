@@ -1,4 +1,5 @@
 import React, { useState, createContext, useContext, useEffect } from 'react';
+import PropTypes from 'prop-types';
 
 export const navItems = [
   {
@@ -33,6 +34,8 @@ export function DataContextProvider({ children }) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+
     useEffect(() => {
     const fetchData = async () => {
       try {
@@ -56,7 +59,28 @@ const arrayOfRecommend=data.filter((item)=>!item.isTrending && !item.isBookmarke
 const arrayOfBookmark=data.filter((item)=>item.isBookmarked)
 const arrayOfMovies=data.filter((item)=>item.category==='Movie')
 const arrayOfSeries=data.filter((item)=>item.category==='TV Series')
-  const value = {
+const arrayOfMoviesBookmark=data.filter((item)=>item.category==='Movie' && item.isBookmarked)
+const arrayOfSeriesBookmark=data.filter((item)=>item.category==='TV Series' && item.isBookmarked)
+const filteredData = data.filter((item) => item.title.toLowerCase().includes(searchQuery.toLowerCase()));
+
+function handleBookmarkToggle(id) {
+    setData((prevData) => {
+      return prevData.map((item) => {
+        if (item.id === id) {
+          return {
+            ...item,
+            isBookmarked: !item.isBookmarked,
+          };
+        }
+        return item;
+      });
+    });
+  }
+
+
+
+const value = {
+    handleBookmarkToggle,
     navItems,
     data,
     loading,
@@ -65,7 +89,12 @@ const arrayOfSeries=data.filter((item)=>item.category==='TV Series')
     arrayOfRecommend,
     arrayOfBookmark,
     arrayOfMovies,
-    arrayOfSeries  
+    arrayOfSeries,
+    arrayOfMoviesBookmark,
+    arrayOfSeriesBookmark,
+    filteredData,
+    searchQuery,
+    setSearchQuery
   };
 
   return (
@@ -74,6 +103,10 @@ const arrayOfSeries=data.filter((item)=>item.category==='TV Series')
     </DataContext.Provider>
   );
 }
+
+DataContextProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};
 
 export function useData() {
   const context = useContext(DataContext);
